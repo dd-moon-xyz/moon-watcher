@@ -4,7 +4,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "moon-watcher"
-dynamic = ["dependencies"]
+dependencies = [
+    "pydantic==2.14.0",
+    "httpx==0.28.1",
+    "pygame-ce==2.5.8",
+    "pillow==12.3.0",
+    "pigpio==1.78",
+    "tqdm==4.70.2",
+]
 version = "1.0.0"
 description = "Moon phase display for HyperPixel Round"
 readme = "README.md"
@@ -16,9 +23,6 @@ package-dir = { "" = "src" }
 [tool.setuptools.packages.find]
 where = ["src"]
 include = ["moon_watcher*"]
-
-[tool.setuptools.dynamic]
-dependencies = { file = ["requirements.txt"] }
 
 [tool.setuptools.package-data]
 moon_watcher = ["connecting.png"]

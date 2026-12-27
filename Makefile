@@ -6,8 +6,7 @@ devcontainer-build:
 
 
 uv-setup:
-	uv venv --clear
-	uv pip install . --refresh
+	uv sync --locked
 
 
 start:
@@ -15,6 +14,5 @@ start:
 
 stop:
 	pm2 stop moon-watcher && pm2 save --force
-	pm2 flush moon-watcher
 
 restart: stop start
