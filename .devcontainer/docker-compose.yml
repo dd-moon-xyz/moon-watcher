@@ -1,0 +1,14 @@
+services:
+    moon-watcher-devcontainer:
+        network_mode: host
+        image: moon-watcher-devcontainer
+        container_name: moon-watcher-devcontainer
+        build:
+            context: ..
+            dockerfile: .devcontainer/Dockerfile
+        volumes:
+            - ..:/workspace:cached
+        env_file:
+            - .env
+        # This keeps the devcontainer running.
+        entrypoint: ["tail", "-f", "/dev/null"]
