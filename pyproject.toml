@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools==75.1.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "moon-watcher"
+dynamic = ["dependencies"]
+version = "1.0.0"
+description = "Moon phase display for HyperPixel Round"
+readme = "README.md"
+requires-python = ">=3.14"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["moon_watcher*"]
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["requirements.txt"] }
+
+[tool.setuptools.package-data]
+moon_watcher = ["connecting.png"]
