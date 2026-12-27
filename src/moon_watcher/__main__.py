@@ -1,20 +1,17 @@
+import asyncio
+from datetime import datetime, timedelta, timezone
+from functools import lru_cache
+from pathlib import Path
+
 import httpx
 import stamina
-import asyncio
-
-from pathlib import Path
-from functools import lru_cache
 from async_lru import alru_cache
-
+from pydantic import PositiveInt, StrictStr
 from rich.console import Console
-from datetime import datetime, timedelta, timezone
-from pydantic import StrictStr, PositiveInt
 
-from .streamer import Streamer
 from .schema import DisplayImage
-
+from .streamer import Streamer
 from .utils import get_display_image
-
 
 console = Console()
 

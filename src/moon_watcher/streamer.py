@@ -1,23 +1,21 @@
-import io
 import asyncio
+import io
+from abc import ABC, abstractmethod
 from contextlib import suppress
 
 import pigpio
 import pygame
-
-from rich.console import Console
-from abc import ABC, abstractmethod
 from pydantic import (
     BaseModel,
-    PositiveInt,
+    Field,
     NonNegativeFloat,
     NonNegativeInt,
+    PositiveInt,
     StrictBool,
-    Field,
 )
+from rich.console import Console
 
 from .schema import DisplayImage
-
 
 gpio = pigpio.pi()
 console = Console()
