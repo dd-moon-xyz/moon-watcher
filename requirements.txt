@@ -1,0 +1,6 @@
+pydantic==2.14.4
+httpx==0.29.0
+pygame-ce==2.5.9
+pillow==13.0.0
+pigpio==1.78
+tqdm==4.70.2
